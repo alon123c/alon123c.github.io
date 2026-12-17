@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://uavldudkyyaegwzymsem.supabase.co wss://uavldudkyyaegwzymsem.supabase.co; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b2545" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08182d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="התיק שלי">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon/icon-192.png">
+<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location=window.self.location}catch(e){}}</script>
+<title>התיק שלי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2545;--cream:#f4f1ea;--card:#fbf9f4;--ink:#0b2545;--mute:#6a7486;--line:#dcd5c6;--sky:#8fb3d9;--org:#c97a1e;--err:#a3443a}
+@media (prefers-color-scheme:dark){:root{--navy:#08182d;--card:#0d1f39;--ink:#ece8df;--mute:#93a1b7;--line:#1f3555;--org:#e2a04f;--err:#e08a80}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--cream);font:16px/1.55 Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background-color:var(--navy);background-image:linear-gradient(rgba(244,241,234,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.05) 1px,transparent 1px);background-size:32px 32px}
+main{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px}
+.box{width:100%;max-width:370px;text-align:center}
+.mark{width:140px;height:auto;margin:0 auto 10px;display:block}
+.k{font-size:13px;color:var(--sky);letter-spacing:.04em}.k i{display:inline-block;width:18px;height:2px;background:#e2a04f;vertical-align:middle;margin-inline-end:8px}
+h1{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:900;font-size:40px;line-height:1.1;margin:6px 0 4px}
+.sub{color:var(--sky);margin:0 0 22px;font-size:15px}
+form{background:var(--card);color:var(--ink);border-radius:24px;padding:22px 20px 18px;text-align:right}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
+input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font-size:16px;direction:ltr;text-align:left}
+input:focus{outline:none;border-color:var(--org)}
+button{width:100%;margin-top:18px;padding:13px;border:0;border-radius:99px;background:var(--navy);color:var(--cream);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+@media (prefers-color-scheme:dark){form button:not(.link){background:var(--cream);color:#0b2545}}
+.box>button{background:var(--cream);color:#0b2545}
+button.link{background:none;color:var(--org);font-weight:500;margin-top:6px;padding:6px}
+button:disabled{opacity:.6}
+:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+#msg,#msg2{min-height:1.5em;margin-top:10px;font-size:14px;color:var(--ink)}#msg.err{color:var(--err)}
+.hide{display:none}
+.fid{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 6px}
+.fid svg{width:22px;height:22px;flex:none}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:14px 0 2px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+#offer{background:var(--card);color:var(--ink);border-radius:24px;padding:22px 20px 18px;text-align:right}
+#offer h2{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:22px;margin:0 0 6px}
+#offer p{margin:0;color:var(--mute);font-size:15px}
+#offer button.link{width:100%}
+#offer .fid{margin-top:18px}
+@media (prefers-color-scheme:dark){#offer button:not(.link){background:var(--cream);color:#0b2545}}
+.tip{color:var(--sky);font-size:13px;margin:14px 4px 0}
+</style>
+</head>
+<body>
+<main>
+ <div class="box">
+  <svg class="mark" viewBox="0 0 200 170" aria-hidden="true"><path d="M18 140 L52 118 L76 126 L108 88 L132 96 L176 42" fill="none" stroke="#8fb3d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 42 L176 42 L176 56" fill="none" stroke="#8fb3d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#0b2545" stroke="#f4f1ea" stroke-width="1.6" stroke-linejoin="round"><polygon points="40,82 100,52 160,82"/><rect x="44" y="82" width="112" height="8" rx="2"/><rect x="52" y="92" width="12" height="44" rx="2" fill="#13335c"/><rect x="72" y="92" width="12" height="44" rx="2" fill="#13335c"/><rect x="116" y="92" width="12" height="44" rx="2" fill="#13335c"/><rect x="136" y="92" width="12" height="44" rx="2" fill="#13335c"/><rect x="91" y="108" width="18" height="28" rx="9" fill="#13335c"/><rect x="38" y="136" width="124" height="8" rx="2"/><rect x="30" y="144" width="140" height="8" rx="2"/></g><circle cx="100" cy="70" r="11" fill="#e2a04f"/><text x="100" y="75.5" text-anchor="middle" font-size="15" font-weight="800" fill="#0b2545" font-family="Arial,sans-serif">$</text></svg>
+  <div class="k"><i></i>פרטי, רק לך</div>
+  <h1>התיק שלי</h1>
+  <p class="sub" id="state">טוען…</p>
+  <form id="login" class="hide" autocomplete="on">
+   <div id="pkWrap" class="hide"><button id="pkGo" class="fid" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/></svg><span>כניסה עם Face ID</span></button>
+   <div class="or">או עם סיסמה</div></div>
+   <label for="email">מייל</label>
+   <input id="email" name="email" type="email" autocomplete="username" required>
+   <div id="pwWrap"><label for="pw">סיסמה</label>
+   <input id="pw" name="password" type="password" autocomplete="current-password" minlength="8" required></div>
+   <button id="go" type="submit">כניסה</button>
+   <button id="signup" class="link" type="button">כניסה ראשונה? יצירת סיסמה</button>
+   <button id="forgot" class="link" type="button">שכחתי סיסמה</button>
+   <div id="msg" role="status"></div>
+  </form>
+  <div id="offer" class="hide" role="dialog" aria-labelledby="offerT">
+   <h2 id="offerT">להיכנס בפעם הבאה עם Face ID?</h2>
+   <p>במקום להקליד סיסמה, תסתכל על הטלפון ותיכנס. הפנים שלך נשארות בטלפון, והאתר מקבל רק מפתח שעובד אצלו בלבד.</p>
+   <button id="offerYes" class="fid" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5c1.4 1.2 3.6 1.2 5 0"/></svg><span>הפעלת Face ID</span></button>
+   <button id="offerNo" class="link" type="button">לא עכשיו</button>
+   <div id="msg3" role="status"></div>
+  </div>
+  <p class="tip hide" id="tip">טיפ: באייפון, הוסף את האתר למסך הבית מתפריט השיתוף של ספארי ופתח אותו משם. כך תישאר מחובר.</p>
+  <form id="newpw" class="hide">
+   <label for="pw2">סיסמה חדשה (לפחות 8 תווים)</label>
+   <input id="pw2" type="password" autocomplete="new-password" minlength="8" required>
+   <button type="submit">שמירת הסיסמה</button>
+   <div id="msg2" role="status"></div>
+  </form>
+ </div>
+</main>
+<script src="/vendor/supabase.js"></script>
+<script>
+(function () {
+  var SB_URL = 'https://uavldudkyyaegwzymsem.supabase.co';
+  var SB_KEY = 'sb_publishable_jFhFLYuqeayjsp64mWKTrA_6DqhxpjO';
+  var $ = function (s) { return document.getElementById(s); };
+  var state = $('state'), form = $('login'), msg = $('msg');
+  var mode = 'in';
+  function say(t, bad) { msg.textContent = t || ''; msg.className = bad ? 'err' : ''; }
+  if (!window.supabase || !window.supabase.createClient) { state.textContent = 'לא הצלחתי לטעון את האתר. נסה לרענן.'; return; }
+  var sb = window.__sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', experimental: {passkey: true}}});
+  var recovering = /type=recovery/.test(location.hash);
+  function heb(e) {
+    var m = String((e && (e.message || e.error_description)) || e || '');
+    if (/Invalid login credentials/i.test(m)) return 'המייל או הסיסמה לא נכונים.';
+    if (/Email not confirmed/i.test(m)) return 'צריך קודם לאשר את המייל: פתח את הקישור שנשלח אליך, ואז חזור לכאן.';
+    if (/Database error|signup not allowed|not allowed/i.test(m)) return 'החשבון הזה לא יכול להירשם כאן.';
+    if (/already registered/i.test(m)) return 'כבר נרשמת. אפשר להיכנס עם הסיסמה.';
+    if (/Password should be|weak/i.test(m)) return 'הסיסמה חלשה מדי. לפחות 8 תווים, עדיף עם מספרים ואותיות.';
+    if (/rate limit|too many/i.test(m)) return 'יותר מדי ניסיונות. נסה שוב בעוד כמה דקות.';
+    if (/fetch|network/i.test(m)) return 'אין חיבור לאינטרנט. נסה שוב.';
+    return 'משהו לא עבד. נסה שוב.';
+  }
+  // ---- Face ID (passkey). The face never leaves the phone; Supabase keeps only a public key bound to this site.
+  var PK_KEY = 'tik-passkey';
+  var PK = !!(window.PublicKeyCredential && navigator.credentials && sb.auth.passkey && window.isSecureContext);
+  function pkGet() { try { return localStorage.getItem(PK_KEY) || ''; } catch (e) { return ''; } }
+  function pkSet(v) { try { localStorage.setItem(PK_KEY, v); } catch (e) {} }
+  function b64u2buf(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
+  function buf2b64u(x) { var u = new Uint8Array(x), s = ''; for (var i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function ids(list) { return (list || []).map(function (c) { return Object.assign({}, c, {id: b64u2buf(c.id), type: c.type || 'public-key'}); }); }
+  function createOpts(o) {
+    if (PublicKeyCredential.parseCreationOptionsFromJSON) return PublicKeyCredential.parseCreationOptionsFromJSON(o);
+    var r = Object.assign({}, o, {challenge: b64u2buf(o.challenge), user: Object.assign({}, o.user, {id: b64u2buf(o.user.id)})});
+    if (o.excludeCredentials && o.excludeCredentials.length) r.excludeCredentials = ids(o.excludeCredentials); else delete r.excludeCredentials;
+    return r;
+  }
+  function getOpts(o) {
+    if (PublicKeyCredential.parseRequestOptionsFromJSON) return PublicKeyCredential.parseRequestOptionsFromJSON(o);
+    var r = Object.assign({}, o, {challenge: b64u2buf(o.challenge)});
+    if (o.allowCredentials && o.allowCredentials.length) r.allowCredentials = ids(o.allowCredentials); else delete r.allowCredentials;
+    return r;
+  }
+  function credJSON(c) {
+    if (typeof c.toJSON === 'function') return c.toJSON();
+    var r = c.response, out = {id: c.id, rawId: c.id, type: 'public-key', clientExtensionResults: c.getClientExtensionResults(), authenticatorAttachment: c.authenticatorAttachment || undefined, response: {clientDataJSON: buf2b64u(r.clientDataJSON)}};
+    if (r.attestationObject) { out.response.attestationObject = buf2b64u(r.attestationObject); if (r.getTransports) out.response.transports = r.getTransports(); }
+    else { out.response.authenticatorData = buf2b64u(r.authenticatorData); out.response.signature = buf2b64u(r.signature); if (r.userHandle) out.response.userHandle = buf2b64u(r.userHandle); }
+    return out;
+  }
+  function pkHeb(e) {
+    var n = (e && (e.name || '')) + ' ' + String((e && (e.code || e.error_code || e.message)) || '');
+    if (/NotAllowedError|AbortError|cancel/i.test(n)) return 'בוטל. אפשר לנסות שוב.';
+    if (/credential_not_found/i.test(n)) return 'ה־Face ID הזה לא רשום כאן. היכנס עם סיסמה, ותוכל להפעיל אותו מחדש.';
+    if (/InvalidStateError|credential_exists/i.test(n)) return 'Face ID כבר פעיל במכשיר הזה.';
+    if (/challenge_expired|challenge_not_found/i.test(n)) return 'עבר יותר מדי זמן. נסה שוב.';
+    if (/passkey_disabled/i.test(n)) return 'כניסה עם Face ID עוד לא הופעלה באתר.';
+    return heb(e);
+  }
+  // Options are fetched ahead of the tap, so Safari runs Face ID straight from the tap.
+  var authOpts = null, authAt = 0;
+  async function prefetchAuth() {
+    if (!PK) return false;
+    var r = await sb.auth.passkey.startAuthentication();
+    if (r.error || !r.data) { authOpts = null; return false; }
+    authOpts = r.data; authAt = Date.now(); return true;
+  }
+  async function pkSignIn() {
+    var b = $('pkGo'); b.disabled = true; say('');
+    try {
+      if (!authOpts || Date.now() - authAt > 240000) { if (!(await prefetchAuth())) throw {code: 'passkey_disabled'}; }
+      var o = authOpts; authOpts = null;
+      var cred = await navigator.credentials.get({publicKey: getOpts(o.options)});
+      var v = await sb.auth.passkey.verifyAuthentication({challengeId: o.challenge_id, credential: credJSON(cred)});
+      if (v.error) throw v.error;
+      pkSet('on'); return loadApp();
+    } catch (e) { say(pkHeb(e), true); prefetchAuth(); }
+    b.disabled = false;
+  }
+  $('pkGo').onclick = pkSignIn;
+  // After sign-in: offer Face ID once, until he turns it on or says not now (asked again after 30 days).
+  async function maybeOffer() {
+    if (!PK) return false;
+    var f = pkGet();
+    if (f === 'on' || (/^no:\d+$/.test(f) && Date.now() - +f.slice(3) < 30 * 864e5)) return false;
+    try {
+      var l = await sb.auth.passkey.list();
+      if (l.error) return false;
+      if (l.data && l.data.length) { pkSet('on'); return false; }
+      var r = await sb.auth.passkey.startRegistration();
+      if (r.error || !r.data) return false;
+      var o = r.data;
+      form.classList.add('hide'); state.textContent = 'עוד צעד קטן'; $('offer').classList.remove('hide');
+      return await new Promise(function (done) {
+        $('offerNo').onclick = function () { pkSet('no:' + Date.now()); done(false); };
+        $('offerYes').onclick = async function () {
+          var b = $('offerYes'); b.disabled = true; $('msg3').textContent = '';
+          try {
+            var cred = await navigator.credentials.create({publicKey: createOpts(o.options)});
+            var v = await sb.auth.passkey.verifyRegistration({challengeId: o.challenge_id, credential: credJSON(cred)});
+            if (v.error) throw v.error;
+            pkSet('on'); $('msg3').textContent = 'מעולה, Face ID פעיל. בפעם הבאה תיכנס במבט.';
+            setTimeout(function () { done(true); }, 1200);
+          } catch (e) {
+            var m = pkHeb(e); $('msg3').textContent = m; b.disabled = false;
+            if (/InvalidStateError|credential_exists/.test((e && e.name) + ' ' + (e && (e.code || e.message)))) { pkSet('on'); setTimeout(function () { done(true); }, 1200); return; }
+            if (/challenge|NotAllowed|Abort/i.test((e && e.name) + ' ' + (e && (e.code || e.error_code || e.message)))) {
+              var r2 = await sb.auth.passkey.startRegistration(); if (r2.data) o = r2.data;
+            }
+          }
+        };
+      });
+    } catch (e) { return false; }
+  }
+  function keepSignedIn() { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function showLogin() {
+    state.textContent = 'כניסה לחשבון';
+    form.classList.remove('hide'); $('newpw').classList.add('hide');
+    if (iOS && !standalone) $('tip').classList.remove('hide');
+    prefetchAuth().then(function (ok) { $('pkWrap').classList.toggle('hide', !ok); });
+  }
+  function setMode(m) {
+    mode = m; say('');
+    $('pwWrap').classList.toggle('hide', m === 'forgot');
+    $('pw').required = m !== 'forgot';
+    $('pw').autocomplete = m === 'up' ? 'new-password' : 'current-password';
+    $('go').textContent = m === 'up' ? 'יצירת סיסמה' : m === 'forgot' ? 'שליחת קישור לאיפוס' : 'כניסה';
+    $('signup').textContent = m === 'in' ? 'כניסה ראשונה? יצירת סיסמה' : 'חזרה לכניסה';
+    $('forgot').classList.toggle('hide', m !== 'in');
+  }
+  $('signup').onclick = function () { setMode(mode === 'in' ? 'up' : 'in'); };
+  $('forgot').onclick = function () { setMode('forgot'); };
+  form.onsubmit = async function (ev) {
+    ev.preventDefault();
+    var email = $('email').value.trim().toLowerCase(), pw = $('pw').value;
+    $('go').disabled = true; say('רגע…');
+    try {
+      if (mode === 'in') {
+        var r = await sb.auth.signInWithPassword({email: email, password: pw});
+        if (r.error) throw r.error;
+        say(''); return loadApp();
+      } else if (mode === 'up') {
+        var u = await sb.auth.signUp({email: email, password: pw, options: {emailRedirectTo: location.origin + '/'}});
+        if (u.error) throw u.error;
+        if (u.data && u.data.session) { say(''); return loadApp(); }
+        say('שלחתי לך מייל אישור. פתח את הקישור שבמייל, ואז חזור לכאן והיכנס עם הסיסמה.');
+        setMode('in');
+      } else {
+        var f = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + '/'});
+        if (f.error) throw f.error;
+        say('אם המייל רשום, נשלח אליו קישור לאיפוס הסיסמה.');
+      }
+    } catch (e) { say(heb(e), true); }
+    $('go').disabled = false;
+  };
+  $('newpw').onsubmit = async function (ev) {
+    ev.preventDefault();
+    var r = await sb.auth.updateUser({password: $('pw2').value});
+    if (r.error) { $('msg2').textContent = heb(r.error); return; }
+    recovering = false; history.replaceState(null, '', location.pathname); loadApp();
+  };
+  async function loadApp() {
+    form.classList.add('hide'); $('offer').classList.add('hide'); $('tip').classList.add('hide'); state.textContent = 'טוען את התיק…';
+    keepSignedIn();
+    await maybeOffer();
+    $('offer').classList.add('hide'); state.textContent = 'טוען את התיק…';
+    try {
+      var r = await sb.from('assets').select('content').eq('name', 'app').maybeSingle();
+      if (r.error) throw r.error;
+      if (!r.data || !r.data.content) { state.textContent = 'החשבון הזה לא מורשה לצפות בתיק.'; return; }
+      document.open(); document.write(r.data.content); document.close();
+    } catch (e) {
+      state.textContent = heb(e);
+      var b = document.createElement('button'); b.textContent = 'לנסות שוב'; b.onclick = function () { location.reload(); };
+      state.after(b);
+    }
+  }
+  sb.auth.onAuthStateChange(function (ev) {
+    if (ev === 'PASSWORD_RECOVERY') { recovering = true; form.classList.add('hide'); $('newpw').classList.remove('hide'); state.textContent = 'בחירת סיסמה חדשה'; }
+  });
+  (async function start() {
+    if (location.hash === '#logout') { await sb.auth.signOut(); history.replaceState(null, '', location.pathname); }
+    var s = await sb.auth.getSession();
+    if (recovering) return;
+    if (s.data && s.data.session) { if (/access_token|type=/.test(location.hash)) history.replaceState(null, '', location.pathname); return loadApp(); }
+    if (/error_code=/.test(location.hash)) { history.replaceState(null, '', location.pathname); showLogin(); say('הקישור מהמייל כבר לא תקף. אפשר להיכנס עם הסיסמה או לבקש קישור חדש.', true); return; }
+    showLogin();
+  })();
+})();
+</script>
+</body>
+</html>
