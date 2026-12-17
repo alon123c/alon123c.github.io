@@ -210,7 +210,9 @@ button:disabled{opacity:.6}
     state.textContent = 'כניסה לחשבון';
     form.classList.remove('hide'); $('newpw').classList.add('hide');
     if (iOS && !standalone) $('tip').classList.remove('hide');
-    prefetchAuth().then(function (ok) { $('pkWrap').classList.toggle('hide', !ok); });
+    // Show Face ID only on a device where it was turned on, so a first visit goes straight to the password.
+    if (pkGet() === 'on') prefetchAuth().then(function (ok) { $('pkWrap').classList.toggle('hide', !ok); });
+    else $('pkWrap').classList.add('hide');
   }
   function setMode(m) {
     mode = m; say('');
