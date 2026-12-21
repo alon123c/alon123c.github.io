@@ -99,7 +99,9 @@ button:disabled{opacity:.6}
   var mode = 'in';
   function say(t, bad) { msg.textContent = t || ''; msg.className = bad ? 'err' : ''; }
   if (!window.supabase || !window.supabase.createClient) { state.textContent = 'לא הצלחתי לטעון את האתר. נסה לרענן.'; return; }
-  var sb = window.__sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', experimental: {passkey: true}}});
+  // Face ID on every entry: the session lives in memory only, so each open of the site needs Face ID (or the password) again.
+  try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+  var sb = window.__sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', experimental: {passkey: true}}});
   var recovering = /type=recovery/.test(location.hash);
   function heb(e) {
     var m = String((e && (e.message || e.error_description)) || e || '');
@@ -156,7 +158,7 @@ button:disabled{opacity:.6}
     if (r.error || !r.data) { authOpts = null; return false; }
     authOpts = r.data; authAt = Date.now(); return true;
   }
-  async function pkSignIn() {
+  async function pkSignIn(auto) {
     var b = $('pkGo'); b.disabled = true; say('');
     try {
       if (!authOpts || Date.now() - authAt > 240000) { if (!(await prefetchAuth())) throw {code: 'passkey_disabled'}; }
@@ -165,10 +167,10 @@ button:disabled{opacity:.6}
       var v = await sb.auth.passkey.verifyAuthentication({challengeId: o.challenge_id, credential: credJSON(cred)});
       if (v.error) throw v.error;
       pkSet('on'); return loadApp();
-    } catch (e) { say(pkHeb(e), true); prefetchAuth(); }
+    } catch (e) { if (auto !== true) say(pkHeb(e), true); prefetchAuth(); }
     b.disabled = false;
   }
-  $('pkGo').onclick = pkSignIn;
+  $('pkGo').onclick = function () { pkSignIn(); };
   // After sign-in: offer Face ID once, until he turns it on or says not now (asked again after 30 days).
   async function maybeOffer() {
     if (!PK) return false;
@@ -211,7 +213,8 @@ button:disabled{opacity:.6}
     form.classList.remove('hide'); $('newpw').classList.add('hide');
     if (iOS && !standalone) $('tip').classList.remove('hide');
     // Show Face ID only on a device where it was turned on, so a first visit goes straight to the password.
-    if (pkGet() === 'on') prefetchAuth().then(function (ok) { $('pkWrap').classList.toggle('hide', !ok); });
+    // Where Face ID is on, ask for it straight away; if the phone wants a tap first, the button is there.
+    if (pkGet() === 'on') prefetchAuth().then(function (ok) { $('pkWrap').classList.toggle('hide', !ok); if (ok) pkSignIn(true); });
     else $('pkWrap').classList.add('hide');
   }
   function setMode(m) {
@@ -264,11 +267,28 @@ button:disabled{opacity:.6}
       if (r.error) throw r.error;
       if (!r.data || !r.data.content) { state.textContent = 'החשבון הזה לא מורשה לצפות בתיק.'; return; }
       document.open(); document.write(r.data.content); document.close();
+      lockOnLeave();
     } catch (e) {
       state.textContent = heb(e);
       var b = document.createElement('button'); b.textContent = 'לנסות שוב'; b.onclick = function () { location.reload(); };
       state.after(b);
     }
+  }
+  // Leaving the site for more than a minute (or coming back to a page the browser kept) locks it: the next look needs Face ID again.
+  // Added after document.write, because writing the page clears earlier listeners.
+  function lockOnLeave() {
+    var LOCK_MS = 60000, hiddenAt = 0, locked = false, root = document.documentElement;
+    function lock() {
+      if (locked) return; locked = true;
+      root.style.visibility = 'hidden';
+      Promise.race([sb.auth.signOut({scope: 'local'}), new Promise(function (r) { setTimeout(r, 800); })]).then(function () { location.replace('/'); });
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { hiddenAt = Date.now(); root.style.visibility = 'hidden'; return; }
+      if (hiddenAt && Date.now() - hiddenAt > LOCK_MS) return lock();
+      root.style.visibility = '';
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) lock(); });
   }
   sb.auth.onAuthStateChange(function (ev) {
     if (ev === 'PASSWORD_RECOVERY') { recovering = true; form.classList.add('hide'); $('newpw').classList.remove('hide'); state.textContent = 'בחירת סיסמה חדשה'; }
