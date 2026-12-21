@@ -209,6 +209,7 @@ button:disabled{opacity:.6}
   var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   var iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   function showLogin() {
+    try { startSpark('login'); } catch (e) {}
     state.textContent = 'כניסה לחשבון';
     form.classList.remove('hide'); $('newpw').classList.add('hide');
     if (iOS && !standalone) $('tip').classList.remove('hide');
@@ -268,11 +269,92 @@ button:disabled{opacity:.6}
       if (!r.data || !r.data.content) { state.textContent = 'החשבון הזה לא מורשה לצפות בתיק.'; return; }
       document.open(); document.write(r.data.content); document.close();
       lockOnLeave();
+      try { startSpark('app'); } catch (e) {}
     } catch (e) {
       state.textContent = heb(e);
       var b = document.createElement('button'); b.textContent = 'לנסות שוב'; b.onclick = function () { location.reload(); };
       state.after(b);
     }
+  }
+  // Background spark (his ask, Dec 21): a faint line that rises and falls like a chart, with a small spark at its head.
+  // Sits behind everything, keeps the page colour, pauses when the page is hidden, and stays still for reduced motion.
+  function startSpark(mode) {
+    var d = document;
+    if (d.getElementById('bgspark') || !d.body) return;
+    var st = d.createElement('style');
+    st.textContent = 'body{background:transparent!important}#bgspark{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}';
+    d.head.appendChild(st);
+    var c = d.createElement('canvas'); c.id = 'bgspark'; c.setAttribute('aria-hidden', 'true');
+    d.body.insertBefore(c, d.body.firstChild);
+    var x = c.getContext && c.getContext('2d'); if (!x) return;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var darkQ = window.matchMedia && matchMedia('(prefers-color-scheme: dark)');
+    function cols() {
+      if (mode === 'login' || (darkQ && darkQ.matches)) return {line: '143,179,217', a: 0.34, fill: 'rgba(143,179,217,.04)', sp: '226,160,79'};
+      return {line: '11,37,69', a: 0.2, fill: 'rgba(11,37,69,.025)', sp: '201,122,30'};
+    }
+    // Older lines stay behind as faint ghosts that fade out, after the layered paths of 21st's "Background Paths" (Kokonut UI, MIT).
+    var W = 0, H = 0, R = 1, top = 0, bot = 0, pts = [], ghosts = [], raf = 0, t0 = 0, last = 0;
+    var DRAW = 9000, HOLD = 2500, FADE = 1500;
+    function walk() {
+      if (pts.length) { ghosts.unshift(pts); ghosts.length = Math.min(ghosts.length, 2); }
+      var n = Math.max(10, Math.min(30, Math.round(W / 22))), y = 0, ys = [], lo = 0, hi = 0;
+      for (var i = 0; i < n; i++) { y += (Math.random() - 0.42); ys.push(y); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+      // The app's open space is the header, above the cards; on the sign-in page it is below the form.
+      var band = mode === 'login' ? [0.76, 0.97] : [0.025, 0.165];
+      top = H * band[0]; bot = H * band[1]; var span = Math.max(hi - lo, 3), raw = [];
+      for (var j = 0; j < n; j++) raw.push([W * j / (n - 1), bot - (ys[j] - lo) / span * (bot - top)]);
+      pts = [];
+      for (var k = 0; k < n - 1; k++) {
+        var a = raw[k], b = raw[k + 1], m0 = k ? [(raw[k - 1][0] + a[0]) / 2, (raw[k - 1][1] + a[1]) / 2] : a, m1 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        for (var q = 0; q < 10; q++) { var u = q / 10, v = 1 - u; pts.push([v * v * m0[0] + 2 * v * u * a[0] + u * u * m1[0], v * v * m0[1] + 2 * v * u * a[1] + u * u * m1[1]]); }
+      }
+      pts.push(raw[n - 1]);
+    }
+    function size() {
+      ghosts = []; pts = [];
+      R = Math.min(window.devicePixelRatio || 1, 2); W = window.innerWidth; H = window.innerHeight;
+      c.width = Math.round(W * R); c.height = Math.round(H * R); x.setTransform(R, 0, 0, R, 0, 0); walk();
+    }
+    function frame(f, alpha, glow) {
+      var k = cols(), m = Math.max(2, Math.round(pts.length * f)), head = pts[m - 1];
+      x.clearRect(0, 0, W, H);
+      x.lineWidth = 1.2; x.lineJoin = 'round'; x.lineCap = 'round';
+      for (var gi = 0; gi < ghosts.length; gi++) {
+        var gp = ghosts[gi]; x.beginPath(); x.moveTo(gp[0][0], gp[0][1]);
+        for (var gj = 1; gj < gp.length; gj++) x.lineTo(gp[gj][0], gp[gj][1]);
+        x.strokeStyle = 'rgba(' + k.line + ',' + (k.a * (gi ? 0.18 : 0.4)) + ')'; x.stroke();
+      }
+      x.globalAlpha = alpha;
+      var fb = Math.min(H, bot + (bot - top) * 0.35), fg = x.createLinearGradient(0, top, 0, fb);
+      fg.addColorStop(0, k.fill); fg.addColorStop(1, 'rgba(' + k.line + ',0)');
+      x.beginPath(); x.moveTo(pts[0][0], fb); for (var i = 0; i < m; i++) x.lineTo(pts[i][0], pts[i][1]); x.lineTo(head[0], fb); x.closePath();
+      x.fillStyle = fg; x.fill();
+      x.beginPath(); x.moveTo(pts[0][0], pts[0][1]); for (var j = 1; j < m; j++) x.lineTo(pts[j][0], pts[j][1]);
+      x.strokeStyle = 'rgba(' + k.line + ',' + k.a + ')'; x.lineWidth = 1.7; x.lineJoin = 'round'; x.lineCap = 'round'; x.stroke();
+      var r = 9 + 3 * glow, g = x.createRadialGradient(head[0], head[1], 0, head[0], head[1], r);
+      g.addColorStop(0, 'rgba(' + k.sp + ',.55)'); g.addColorStop(1, 'rgba(' + k.sp + ',0)');
+      x.fillStyle = g; x.beginPath(); x.arc(head[0], head[1], r, 0, 6.2832); x.fill();
+      x.fillStyle = 'rgba(' + k.sp + ',.9)'; x.beginPath(); x.arc(head[0], head[1], 2.4, 0, 6.2832); x.fill();
+      x.globalAlpha = 1;
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      if (now - last < 33) return; last = now;
+      if (!t0) t0 = now;
+      var t = now - t0, pulse = 0.5 + 0.5 * Math.sin(now / 420);
+      if (t < DRAW) frame(t / DRAW, 1, pulse);
+      else if (t < DRAW + HOLD) frame(1, 1, pulse);
+      else if (t < DRAW + HOLD + FADE) frame(1, 1 - (t - DRAW - HOLD) / FADE, pulse);
+      else { t0 = now; walk(); }
+    }
+    function go() { if (!still && !raf && !d.hidden) { last = 0; raf = requestAnimationFrame(tick); } }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    size();
+    if (still) frame(1, 1, 0.5); else go();
+    window.addEventListener('resize', function () { size(); if (still) frame(1, 1, 0.5); });
+    d.addEventListener('visibilitychange', function () { if (d.hidden) stop(); else go(); });
+    if (darkQ && darkQ.addEventListener) darkQ.addEventListener('change', function () { if (still) frame(1, 1, 0.5); });
   }
   // Leaving the site for more than a minute (or coming back to a page the browser kept) locks it: the next look needs Face ID again.
   // Added after document.write, because writing the page clears earlier listeners.
