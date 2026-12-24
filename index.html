@@ -99,7 +99,7 @@ button:disabled{opacity:.6}
   var mode = 'in';
   function say(t, bad) { msg.textContent = t || ''; msg.className = bad ? 'err' : ''; }
   if (!window.supabase || !window.supabase.createClient) { state.textContent = 'לא הצלחתי לטעון את האתר. נסה לרענן.'; return; }
-  // Face ID on every entry: the session lives in memory only, so each open of the site needs Face ID (or the password) again.
+  // Face ID on every new entry: the session lives in the memory of this window only. While the window stays open, coming back needs nothing; once it is closed, the session is gone and Face ID (or the password) is asked again.
   try { Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
   var sb = window.__sb = window.supabase.createClient(SB_URL, SB_KEY, {auth: {persistSession: false, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit', experimental: {passkey: true}}});
   var recovering = /type=recovery/.test(location.hash);
@@ -381,29 +381,42 @@ button:disabled{opacity:.6}
     window.addEventListener('resize', function () { SP.list.forEach(function (sp) { sp.sizeKey = ''; spSize(sp); if (SP.still) spFrame(sp, 1, 0.5); }); });
     d.addEventListener('visibilitychange', function () { if (d.hidden) spStop(); else spGo(); });
   }
-  // Leaving the site for more than a minute (or coming back to a page the browser kept) locks it: the next look needs Face ID again.
-  // Added after document.write, because writing the page clears earlier listeners.
+  // An open window stays open (24.12.2026): leaving and coming back does not ask for Face ID, however long it took.
+  // While it is away the page is hidden, so the app switcher shows no figures. Added after document.write, because writing the page clears earlier listeners.
   function lockOnLeave() {
-    var LOCK_MS = 60000, hiddenAt = 0, locked = false, root = document.documentElement;
-    function lock() {
-      if (locked) return; locked = true;
-      root.style.visibility = 'hidden';
-      Promise.race([sb.auth.signOut({scope: 'local'}), new Promise(function (r) { setTimeout(r, 800); })]).then(function () { location.replace('/'); });
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { hiddenAt = Date.now(); root.style.visibility = 'hidden'; return; }
-      if (hiddenAt && Date.now() - hiddenAt > LOCK_MS) return lock();
-      root.style.visibility = '';
+    var root = document.documentElement;
+    document.addEventListener('visibilitychange', function () { root.style.visibility = document.hidden ? 'hidden' : ''; });
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      sb.auth.getSession().then(function (s) { if (s.data && s.data.session) root.style.visibility = ''; else location.replace('/'); });
     });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) lock(); });
+  }
+  // Loading a newer version inside the open window: the session crosses that one reload through this window's own sessionStorage.
+  // The new page takes it out at once, and does not accept one older than 20 seconds. At any other time nothing is stored.
+  var HAND = 'tik.hand';
+  window.__tikFresh = async function () {
+    try {
+      var s = (await sb.auth.getSession()).data.session;
+      if (s) sessionStorage.setItem(HAND, JSON.stringify({a: s.access_token, r: s.refresh_token, t: Date.now()}));
+    } catch (e) {}
+    location.reload();
+  };
+  async function takeHand() {
+    var h = null;
+    try { h = JSON.parse(sessionStorage.getItem(HAND) || 'null'); } catch (e) {}
+    try { sessionStorage.removeItem(HAND); } catch (e) {}
+    if (!h || !h.a || !h.r || !(Math.abs(Date.now() - h.t) < 20000)) return false;
+    try { var r = await sb.auth.setSession({access_token: h.a, refresh_token: h.r}); return !r.error && !!(r.data && r.data.session); } catch (e) { return false; }
   }
   sb.auth.onAuthStateChange(function (ev) {
     if (ev === 'PASSWORD_RECOVERY') { recovering = true; form.classList.add('hide'); $('newpw').classList.remove('hide'); state.textContent = 'בחירת סיסמה חדשה'; }
   });
   (async function start() {
+    var over = await takeHand();
     if (location.hash === '#logout') { await sb.auth.signOut(); history.replaceState(null, '', location.pathname); }
     var s = await sb.auth.getSession();
     if (recovering) return;
+    if (over && s.data && s.data.session) return loadApp();
     if (s.data && s.data.session) { if (/access_token|type=/.test(location.hash)) history.replaceState(null, '', location.pathname); return loadApp(); }
     if (/error_code=/.test(location.hash)) { history.replaceState(null, '', location.pathname); showLogin(); say('הקישור מהמייל כבר לא תקף. אפשר להיכנס עם הסיסמה או לבקש קישור חדש.', true); return; }
     showLogin();
